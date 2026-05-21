@@ -75,5 +75,5 @@ Object.defineProperty(Image.prototype, "src", {
   }
 }
 HTMLHeadElement.prototype.appendChild = a =>
-  a?.src != "https://www.youtube.com/iframe_api?version=3" &&
+  a?.src == "https://www.youtube.com/iframe_api?version=3" ||
   document.head.insertBefore(a, null);
