@@ -1,4 +1,3 @@
-
 Math.abs = n => n < 0 ? -n : n;
 Math.floor = n => n ^ 0;
 Math.round = n => n ? n + (n < 0 ? -.5 : .5) ^ 0 : n;
@@ -7,9 +6,16 @@ Object.defineProperties(navigator, {
   sendBeacon: { value: () => 0 },
   userAgent: { value: "" }
 });
-Object.defineProperty(Image.prototype, "src", {
-  set (a) {
-    return (a.charCodeAt() == 100 || a.charCodeAt(1) == 47 || !a.startsWith(".google.", 11)) && this.setAttribute("src", a);
+Object.defineProperties(Image.prototype, {
+  onerror: { value: 0 },
+  src: {
+    set(v) {
+      return (
+        v.charCodeAt() == 100 ||
+        v.charCodeAt(1) == 47 ||
+        !v.startsWith(".google.", 11)
+      ) && this.setAttribute("src", v);
+    }
   }
 });
 {
@@ -73,6 +79,3 @@ Object.defineProperty(Image.prototype, "src", {
     return eventListenerSet.has(a) || _removeEventListener.call(this, a, b ,c);
   }
 }
-HTMLHeadElement.prototype.appendChild = a =>
-  a?.src == "https://www.youtube.com/iframe_api?version=3" ||
-  document.head.insertBefore(a, null);
