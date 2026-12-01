@@ -1,3 +1,4 @@
+
 Math.abs = n => n < 0 ? -n : n;
 Math.floor = n => n ^ 0;
 Math.round = n => n ? n + (n < 0 ? -.5 : .5) ^ 0 : n;
