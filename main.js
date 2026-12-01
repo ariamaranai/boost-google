@@ -1,3 +1,7 @@
+Math.abs = n => n < 0 ? -n : n;
+Math.floor = n => n ^ 0;
+Math.round = n => n ? n + (n < 0 ? -.5 : .5) ^ 0 : n;
+
 Object.defineProperties(navigator, {
   sendBeacon: { value: () => 0 },
   userAgent: { value: "" }
@@ -8,70 +12,64 @@ Object.defineProperty(Image.prototype, "src", {
   }
 });
 {
-  let is = a => {
-    switch (a) {
-      case "animationcancel":
-      case "animationend":
-      case "auxclick":
-      case "blur":
-      case "contextmenu":
-      case "copy":
-      case "dblclick":
-      case "error":
-      case "drag":
-      case "dragend":
-      case "dragenter":
-      case "dragleave":
-      case "dragover":
-      case "dragstart":
-      case "drop":
+  let eventListenerSet = new Set([
+    "animationcancel",
+    "animationend",
+    "auxclick",
+    "blur",
+    "contextmenu",
+    "copy",
+    "dblclick",
+    "error",
+    "drag",
+    "dragend",
+    "dragenter",
+    "dragleave",
+    "dragover",
+    "dragstart",
+    "drop",
       // case "focus": calendar
-      case "focusin":
-      case "focusout":
-      case "keypress":
-      case "mousedown":
-      case "mouseenter":
-      case "mouseleave":
-      case "mousemove":
-      case "mouseout":
-      case "mouseover":
-      case "mouseup":
-      case "mousewheel":
-      case "orientationchange":
-      case "scroll":
-      case "selectionchange":
-      case "paste":
-      case "pointerdown":
-      case "pointerenter":
-      case "pointerleave":
-      case "pointermove":
-      case "pointerout":
-      case "pointerover":
-      case "pointerup":
-      case "speech":
-      case "test":
-      case "touchcancel":
-      case "touchend":
-      case "touchmove":
-      case "touchstart":
-      case "transitioncancel":
-      case "transitionend":
-      case "transitionrun":
-      case "transitionstart":
-      case "visibilitychange":
-        return 0;
-      default:
-        return 1;
-    }
-  }
+    "focusin",
+    "focusout",
+    "keypress",
+    "mousedown",
+    "mouseenter",
+    "mouseleave",
+    "mousemove",
+    "mouseout",
+    "mouseover",
+    "mouseup",
+    "mousewheel",
+    "orientationchange",
+    "selectionchange",
+    "paste",
+    "pointerdown",
+    "pointerenter",
+    "pointerleave",
+    "pointermove",
+    "pointerout",
+    "pointerover",
+    "pointerup",
+    "speech",
+    "test",
+    "touchcancel",
+    "touchend",
+    "touchmove",
+    "touchstart",
+    "transitioncancel",
+    "transitionend",
+    "transitionrun",
+    "transitionstart",
+    "visibilitychange"
+  ]);
   let p = EventTarget.prototype;
   let _addEventListener = p.addEventListener;
   let _removeEventListener = p.removeEventListener;
   p.addEventListener = function (a, b, c) {
-    return is(a) && _addEventListener.call(this, a, b ,c);
+    return eventListenerSet.has(a) || _addEventListener.call(this, a, b ,c);
   }
   EventTarget.prototype.removeEventListener = function (a, b, c) {
-    return is(a) && _removeEventListener.call(this, a, b ,c);
+    return eventListenerSet.has(a) || _removeEventListener.call(this, a, b ,c);
   }
 }
 HTMLHeadElement.prototype.appendChild = a =>
