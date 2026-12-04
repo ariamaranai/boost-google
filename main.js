@@ -6,7 +6,7 @@ Object.defineProperties(navigator, {
   userAgent: { value: "" }
 });
 Object.defineProperties(Image.prototype, {
-  onerror: { value: 0 },
+  onerror: { value: null },
   src: {
     set(v) {
       return (
